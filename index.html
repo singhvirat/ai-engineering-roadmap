@@ -8,70 +8,242 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef0ff;--card:#fff;--ink:#1b1b3a;--muted:#555577;--violet:#6c4cf1;--yellow:#ffd23f;--pink:#ff5d8f;--mint:#2ec4b6;--code:#1b1b3a;--codeink:#f4f1ff;--shadow:#1b1b3a;--sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root{--bg:#14142b;--card:#1f1f3f;--ink:#f2f0ff;--muted:#b4b2d6;--code:#0d0d20;--shadow:#6c4cf1}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14142b;--card:#1f1f3f;--ink:#f2f0ff;--muted:#b4b2d6;--code:#0d0d20;--shadow:#6c4cf1}}
+:root[data-theme="dark"]{--bg:#14142b;--card:#1f1f3f;--ink:#f2f0ff;--muted:#b4b2d6;--code:#0d0d20;--shadow:#6c4cf1}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans)}
-main{max-width:880px;margin:0 auto;padding:44px 18px 80px}
-.eyebrow{display:inline-block;font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--mint);color:#1b1b3a;padding:4px 10px;border:2px solid var(--ink);border-radius:99px;margin-bottom:14px}
-h1{font-size:clamp(2.3rem,7.5vw,4rem);line-height:1.02;font-weight:800;margin:0 0 14px;letter-spacing:-.03em}
+main{max-width:940px;margin:0 auto;padding:34px 18px 80px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.eyebrow{display:inline-block;font:700 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--mint);color:#1b1b3a;padding:4px 11px;border:2px solid var(--ink);border-radius:99px}
+.theme-btn{font:700 .88rem var(--sans);background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:99px;padding:6px 13px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+.theme-btn:hover,.theme-btn:focus-visible{background:var(--yellow);color:#1b1b3a;outline:none}
+h1{font-size:clamp(2.3rem,7.5vw,4rem);line-height:1.02;font-weight:800;margin:0 0 12px;letter-spacing:-.03em}
 h1 span{display:inline-block;background:var(--yellow);color:#1b1b3a;padding:0 .18em;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--shadow);transform:rotate(-1.5deg)}
-.lead{max-width:40em;color:var(--muted);font-size:1.1rem;margin:0 0 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--shadow);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.card.featured{border-color:var(--ink);background:color-mix(in srgb,var(--yellow) 16%,var(--card))}
-.tag{align-self:flex-start;font:700 .75rem var(--mono);padding:3px 9px;border-radius:99px;border:2px solid var(--ink);background:var(--mint);color:#1b1b3a}
-.tag.soon{background:var(--bg);color:var(--muted)}
-.card h2{margin:0;font-size:1.3rem;font-weight:800;line-height:1.2}
-.card p{margin:0;color:var(--muted);font-size:.96rem}
-.btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 .95rem var(--sans);background:var(--violet);color:#fff;padding:8px 14px;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--shadow)}
+.lead{max-width:44em;color:var(--muted);font-size:1.08rem;margin:0 0 24px}
+
+.dash{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--shadow);border-radius:16px;padding:20px;margin-bottom:24px;display:grid;gap:16px}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.dash-stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--bg);border:2.5px solid var(--ink);border-radius:12px;padding:8px 13px;min-width:118px}
+.stat b{display:block;font:800 1.25rem/1.15 var(--sans)}
+.stat span{font:600 .8rem var(--mono);color:var(--muted)}
+.bar{height:16px;background:var(--bg);border:3px solid var(--ink);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--pink);transition:width .4s ease}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 .95rem var(--sans);background:var(--violet);color:#fff;padding:9px 15px;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--shadow);cursor:pointer}
 .btn:hover,.btn:focus-visible{background:var(--pink);color:#1b1b3a;outline:none}
+.btn.alt{background:var(--yellow);color:#1b1b3a}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.small{padding:6px 12px;font-size:.88rem}
+
+.habit{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:34px}
+.hbox{background:var(--card);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--shadow);border-radius:14px;padding:13px 15px}
+.hbox strong{display:block;font:700 .8rem var(--mono);color:var(--violet);margin-bottom:3px}
+:root[data-theme="dark"] .hbox strong{color:var(--mint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hbox strong{color:var(--mint)}}
+.hbox span{font-size:.95rem;color:var(--muted)}
+
+.sec-head{margin:34px 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:clamp(1.4rem,4vw,1.9rem);font-weight:800;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:.95rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--shadow);border-radius:16px;padding:17px;display:flex;flex-direction:column;gap:9px;position:relative}
+.card.done{background:color-mix(in srgb,var(--mint) 14%,var(--card))}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font:700 .74rem var(--mono);padding:3px 9px;border-radius:99px;border:2px solid var(--ink);color:#1b1b3a;background:var(--yellow)}
+.tag.pink{background:var(--pink)}
+.tag.mint{background:var(--mint)}
+.tag.violet{background:var(--violet);color:#fff}
+.qpill{font:700 .75rem var(--mono);color:var(--muted);background:var(--bg);border:2px solid var(--ink);border-radius:99px;padding:2px 8px}
+.qpill.ok{background:var(--mint);color:#1b1b3a}
+.card h3{margin:0;font-size:1.18rem;font-weight:800;line-height:1.22}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.cap{font:600 .83rem var(--mono);color:var(--ink);background:var(--bg);border:2px dashed var(--ink);border-radius:9px;padding:6px 9px}
+.card .btn{margin-top:auto;align-self:flex-start}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pcard{background:var(--card);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--shadow);border-radius:14px;padding:15px}
+.pcard h3{margin:0 0 6px;font-size:1.05rem;font-weight:800}
+.pcard p{margin:0;color:var(--muted);font-size:.9rem}
+
+footer{margin-top:48px;color:var(--muted);font-size:.9rem;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <span class="eyebrow">Applied AI Engineer Journey</span>
+  <div class="topbar">
+    <span class="eyebrow">Applied AI Engineer Journey · 12 Levels</span>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme">Theme: Auto</button>
+  </div>
+
   <h1>AI Engineering <span>Roadmap</span></h1>
-  <p class="lead">A structured, hands-on learning journey covering Python, SQL, database design, FastAPI, LLM fundamentals, prompt engineering, embeddings, RAG, vector databases, AI agents, and practical projects.</p>
+  <p class="lead">A structured, quest-driven curriculum from Python fundamentals and PostgreSQL/FastAPI backends to RAG, tool-using agents, on-device AI, LoRA fine-tuning, and production LLMOps.</p>
 
-  <section class="grid" aria-label="Roadmap modules">
-    <article class="card featured">
-      <span class="tag">Levels 1–12 · Available</span>
-      <h2>Python Quest: The Complete Journey (Levels 1–12)</h2>
-      <p>Interactive lessons, boss quizzes, daily 1-hour planner, streak heatmap, and completion certificate—covering Python, SQL, FastAPI, LLMs, RAG, Production, Agents, On-Device AI, Fine-Tuning, Advanced RAG, and LLMOps.</p>
-      <a class="btn" href="./python-quest-complete.html">Open Python Quest →</a>
-    </article>
-
-    <article class="card">
-      <span class="tag soon">Module 02 · Planned</span>
-      <h2>SQL &amp; Database Design</h2>
-      <p>Relational modelling, indexing, queries, and storing structured application &amp; AI metadata cleanly.</p>
-    </article>
-
-    <article class="card">
-      <span class="tag soon">Module 03 · Planned</span>
-      <h2>FastAPI &amp; Backend APIs</h2>
-      <p>Typed Python APIs, validation with Pydantic, async endpoints, and serving AI features in production.</p>
-    </article>
-
-    <article class="card">
-      <span class="tag soon">Module 04 · Planned</span>
-      <h2>LLM Fundamentals &amp; Prompt Engineering</h2>
-      <p>Tokens, context windows, structured outputs, system prompts, and evaluation habits.</p>
-    </article>
-
-    <article class="card">
-      <span class="tag soon">Module 05 · Planned</span>
-      <h2>Embeddings, RAG &amp; Vector Databases</h2>
-      <p>Chunking strategies, semantic &amp; hybrid retrieval, pgvector, and grounded answers with citations.</p>
-    </article>
-
-    <article class="card">
-      <span class="tag soon">Module 06 · Planned</span>
-      <h2>AI Agents &amp; Capstone Projects</h2>
-      <p>Tool calling, multi-step workflows, safety checks, observability, and end-to-end applied projects.</p>
-    </article>
+  <section class="dash" aria-label="Your progress">
+    <div class="dash-top">
+      <div class="dash-stats">
+        <div class="stat"><b id="stQuests">0 / 110</b><span>Quests done</span></div>
+        <div class="stat"><b id="stLevels">0 / 12</b><span>Levels complete</span></div>
+        <div class="stat"><b id="stStreak">0 days</b><span>Study streak</span></div>
+      </div>
+      <div class="acts">
+        <a class="btn" id="continueBtn" href="./python-quest-complete.html">Start Level 1 →</a>
+        <a class="btn alt" href="./python-quest-complete.html">Open Full Course</a>
+      </div>
+    </div>
+    <div class="bar" role="img" aria-label="Overall roadmap progress"><i id="overallFill"></i></div>
   </section>
+
+  <section class="habit" aria-label="Daily 1-hour rhythm">
+    <div class="hbox"><strong>15 MIN · LEARN</strong><span>Read one concept, compare with Kotlin/Swift, and run the snippet.</span></div>
+    <div class="hbox"><strong>30 MIN · CODE</strong><span>Finish the daily quest in your own repo and break things on purpose.</span></div>
+    <div class="hbox"><strong>15 MIN · BUILD</strong><span>Push your weekly capstone, add tests/evals, and log your streak.</span></div>
+  </section>
+
+  <div id="tracks"></div>
+
+  <div class="sec-head">
+    <h2>Capstone Projects Built Along the Way</h2>
+    <p>Each level ends with a portfolio-ready deliverable</p>
+  </div>
+  <section class="proj-grid" aria-label="Capstone projects">
+    <article class="pcard"><h3>1–2 · CLI &amp; Async Weather Client</h3><p>Expense Tracker CLI with JSON storage, then a concurrent <code>httpx</code> weather client with <code>pytest</code> mocks.</p></article>
+    <article class="pcard"><h3>3–4 · PostgreSQL + FastAPI Service</h3><p>ACID-safe SQLAlchemy repository, Alembic migrations, JWT auth, Docker container, and mobile client integration.</p></article>
+    <article class="pcard"><h3>5–6 · Production RAG Doc Assistant</h3><p><code>pgvector</code> embeddings, cited Q&amp;A, Docker Compose, GitHub Actions CI, AWS deployment, and cost monitoring.</p></article>
+    <article class="pcard"><h3>7–8 · Guardrailed AI Assistant</h3><p>Tool loop with human approval gates, prompt-injection defenses, workflow state, 15+ evals, and system design docs.</p></article>
+    <article class="pcard"><h3>9–10 · On-Device &amp; Fine-Tuned Models</h3><p>ML Kit / Vision receipt scanner with PII redaction, plus a LoRA adapter benchmarked against prompt baselines.</p></article>
+    <article class="pcard"><h3>11–12 · Hybrid RAG &amp; LLMOps</h3><p>BM25 + vector RRF, cross-encoder reranking, recall@k evals, trace logging, budget circuit breakers, and canary rollouts.</p></article>
+  </section>
+
+  <footer>Progress is stored locally in your browser (key: <code>pqall</code>) and shared with Python Quest.</footer>
 </main>
+
+<script>
+(function () {
+  "use strict";
+  const TRACKS = [
+    {
+      title: "Track 1 · Python & Backend Foundations",
+      sub: "Levels 1–4 · Language fluency, relational databases, and production APIs",
+      levels: [
+        { i: 0, tag: "Level 1 · Basics", acc: "yellow", quests: 12, desc: "Python syntax translated from Kotlin & Swift, collections, files, JSON, and debugging.", cap: "Capstone: Expense Tracker CLI" },
+        { i: 1, tag: "Level 2 · Real Software", acc: "pink", quests: 9, desc: "Classes, dataclasses, HTTP retries, asyncio concurrency, pytest, and mocking.", cap: "Capstone: Async Weather Client" },
+        { i: 2, tag: "Level 3 · Data Vault", acc: "mint", quests: 11, desc: "PostgreSQL schema design, joins, indexes, SQLAlchemy 2.0, transactions, and Alembic.", cap: "Capstone: PostgreSQL Expense Backend" },
+        { i: 3, tag: "Level 4 · FastAPI", acc: "violet", quests: 10, desc: "Pydantic validation, dependency injection, Argon2 + JWT auth, TestClient, and Docker.", cap: "Capstone: Deployed Expense API" }
+      ]
+    },
+    {
+      title: "Track 2 · AI Engineering & Production",
+      sub: "Levels 5–8 · LLMs, RAG, cloud shipping, tool-using agents, and interviews",
+      levels: [
+        { i: 4, tag: "Level 5 · LLM Land", acc: "yellow", quests: 9, desc: "Model APIs, structured JSON prompts, token cost, embeddings, pgvector, RAG, and evals.", cap: "Capstone: Chat with Your Documents" },
+        { i: 5, tag: "Level 6 · Production", acc: "mint", quests: 8, desc: "Docker Compose, GitHub Actions CI, AWS core slice, structured logs, and cost control.", cap: "Capstone: Cloud-Deployed AI App" },
+        { i: 6, tag: "Level 7 · Agents", acc: "pink", quests: 8, desc: "Tool loops, human approval gates, prompt-injection defense, workflows, and agent evals.", cap: "Capstone: Approval-Gated Assistant" },
+        { i: 7, tag: "Level 8 · Hired", acc: "violet", quests: 8, desc: "AI system design checklist, queues, fallbacks, portfolio READMEs, and mock interviews.", cap: "Capstone: Portfolio & Interview Loop" }
+      ]
+    },
+    {
+      title: "Track 3 · Specialist & Production Mastery",
+      sub: "Levels 9–12 · Edge AI, LoRA fine-tuning, high-precision retrieval, and LLMOps",
+      levels: [
+        { i: 8, tag: "Level 9 · On-Device AI", acc: "pink", quests: 8, desc: "ML Kit, Apple Vision, Core ML, LiteRT quantization, on-device SLMs, and PII redaction.", cap: "Capstone: Private Receipt Scanner" },
+        { i: 9, tag: "Level 10 · Fine-Tuning", acc: "violet", quests: 8, desc: "When to fine-tune, dataset curation, baselines, LoRA/PEFT, SFTTrainer, and honest evals.", cap: "Capstone: Tuned Expense Categoriser" },
+        { i: 10, tag: "Level 11 · Advanced RAG", acc: "mint", quests: 10, desc: "Smart chunking, hybrid BM25 + vector search (RRF), reranking, tenant isolation, recall@k.", cap: "Capstone: Trusted Document Assistant" },
+        { i: 11, tag: "Level 12 · LLMOps", acc: "pink", quests: 9, desc: "Prompt versioning, trace tables, budget breakers, CI eval gates, A/B tests, and canaries.", cap: "Capstone: Production LLMOps Dashboard" }
+      ]
+    }
+  ];
+
+  // Theme toggle
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const MODES = ["auto", "light", "dark"];
+  function applyTheme(mode) {
+    if (mode === "light" || mode === "dark") root.setAttribute("data-theme", mode);
+    else root.removeAttribute("data-theme");
+    themeBtn.textContent = "Theme: " + mode[0].toUpperCase() + mode.slice(1);
+    try { localStorage.setItem("pq-theme", mode); } catch (e) {}
+  }
+  let savedTheme = "auto";
+  try { savedTheme = localStorage.getItem("pq-theme") || "auto"; } catch (e) {}
+  applyTheme(MODES.includes(savedTheme) ? savedTheme : "auto");
+  themeBtn.addEventListener("click", () => {
+    const cur = localStorage.getItem("pq-theme") || "auto";
+    applyTheme(MODES[(MODES.indexOf(cur) + 1) % MODES.length]);
+  });
+
+  // Read shared progress from python-quest-complete.html ("pqall")
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem("pqall") || "{}") || {}; } catch (e) {}
+
+  function dkey(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function calcStreak() {
+    const days = st.days || {};
+    const d = new Date();
+    let n = 0;
+    if (!days[dkey(d)]) d.setDate(d.getDate() - 1);
+    while (days[dkey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function levelDone(l, total) {
+    let n = 0;
+    for (let i = 0; i < total; i++) if (st["d" + l + "_" + i]) n++;
+    return n;
+  }
+
+  let totalQuests = 0, totalDone = 0, levelsComplete = 0;
+  const allLevels = TRACKS.flatMap((t) => t.levels);
+  allLevels.forEach((lv) => {
+    const d = levelDone(lv.i, lv.quests);
+    totalQuests += lv.quests;
+    totalDone += d;
+    if (d === lv.quests) levelsComplete++;
+  });
+
+  document.getElementById("stQuests").textContent = totalDone + " / " + totalQuests;
+  document.getElementById("stLevels").textContent = levelsComplete + " / " + allLevels.length;
+  const sk = calcStreak();
+  document.getElementById("stStreak").textContent = sk + (sk === 1 ? " day" : " days");
+  document.getElementById("overallFill").style.width = Math.round((totalDone / totalQuests) * 100) + "%";
+
+  const curIdx = typeof st.cur === "number" && st.cur >= 0 && st.cur < allLevels.length ? st.cur : 0;
+  const continueBtn = document.getElementById("continueBtn");
+  const targetLv = totalDone > 0 ? allLevels[curIdx] : allLevels[0];
+  continueBtn.textContent = (totalDone > 0 ? "Continue " + targetLv.tag : "Start Level 1 · Basics") + " →";
+  continueBtn.addEventListener("click", () => {
+    try { st.cur = targetLv.i; localStorage.setItem("pqall", JSON.stringify(st)); } catch (e) {}
+  });
+
+  const tracksEl = document.getElementById("tracks");
+  tracksEl.innerHTML = TRACKS.map((t) =>
+    '<div class="sec-head"><h2>' + t.title + "</h2><p>" + t.sub + "</p></div>" +
+    '<section class="grid">' +
+    t.levels.map((lv) => {
+      const done = levelDone(lv.i, lv.quests);
+      const complete = done === lv.quests;
+      return '<article class="card' + (complete ? " done" : "") + '">' +
+        '<div class="ctop"><span class="tag ' + lv.acc + '">' + lv.tag + '</span><span class="qpill' + (complete ? " ok" : "") + '">' + (complete ? "✓ " : "") + done + " / " + lv.quests + " quests</span></div>" +
+        "<p>" + lv.desc + "</p>" +
+        '<div class="cap">' + lv.cap + "</div>" +
+        '<a class="btn small" href="./python-quest-complete.html" data-lv="' + lv.i + '">' + (complete ? "Review level" : done > 0 ? "Continue level" : "Open level") + " →</a>" +
+        "</article>";
+    }).join("") +
+    "</section>"
+  ).join("");
+
+  tracksEl.addEventListener("click", (ev) => {
+    const a = ev.target.closest("[data-lv]");
+    if (!a) return;
+    try {
+      st.cur = Number(a.dataset.lv);
+      localStorage.setItem("pqall", JSON.stringify(st));
+    } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
