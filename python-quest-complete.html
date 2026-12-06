@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Python Quest: The Complete Journey (Levels 1-8)</title>
+<title>Python Quest: The Complete Journey (Levels 1-12)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -70,12 +70,27 @@ footer{margin-top:50px;color:var(--muted)}
 .tabs button[aria-pressed="true"]{background:var(--acc);color:#1b1b3a;box-shadow:3px 3px 0 var(--shadow)}
 .tot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .rs{font:600 .85rem var(--sans);color:var(--muted);background:none;border:2px dashed var(--muted);border-radius:8px;padding:3px 10px;cursor:pointer}
-@media print{nav,.copy,.rs{display:none}.card,table{box-shadow:none}}
+.big{font:800 3.6rem/1 var(--mono);margin:6px 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.btn{font:700 1rem var(--sans);background:var(--yellow);color:#1b1b3a;border:3px solid var(--ink);border-radius:10px;padding:8px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,18px);grid-auto-columns:18px;gap:4px;overflow-x:auto;padding:4px 2px 10px}
+.cell{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
+.cell.on{background:var(--mint)}
+.nmi{font:600 1rem var(--sans);padding:8px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;max-width:340px}
+.prow{display:flex;align-items:center;gap:10px;margin:6px 0}
+.prow span{flex:none;width:170px;font-weight:600;font-size:.92rem}
+.prow .bar{flex:1;margin:0;height:14px}
+.cert{border:6px double var(--ink);border-radius:18px;padding:34px 22px;text-align:center;background:var(--card);box-shadow:6px 6px 0 var(--shadow);position:relative;margin:18px 0}
+.cert h2{margin:6px 0 14px}
+.cert .who{font:800 clamp(1.8rem,6vw,2.8rem) var(--sans);border-bottom:3px solid var(--ink);display:inline-block;padding:0 .4em;margin:6px 0 14px}
+.stamp{position:absolute;top:18px;right:18px;transform:rotate(12deg);border:4px solid var(--pink);color:var(--pink);font-weight:800;padding:2px 10px;border-radius:8px}
+@media print{nav,.copy,.rs,.noprint,footer{display:none!important}.card,table{box-shadow:none}}
 </style>
 </head>
 <body>
 <main>
-<header class="hero">
+<header class="hero" id="hero">
   <h1 id="h1"></h1>
   <p class="lead" id="lead"></p>
   <div class="term" aria-label="Terminal demo"><b>$</b> <span id="cmd"></span><br><span id="typed"></span><span class="cur"></span></div>
@@ -86,7 +101,7 @@ footer{margin-top:50px;color:var(--muted)}
   </div>
 </header>
 <nav aria-label="Levels and sections"><div class="tabs" id="tabs"></div><div class="tabs" id="sn"></div></nav>
-<h2 id="th"></h2>
+<div id="lv"><h2 id="th"></h2>
 <p class="sub" id="ts"></p>
 <div class="tw"><table id="tbl"></table></div>
 <div id="lessons"></div>
@@ -96,6 +111,7 @@ footer{margin-top:50px;color:var(--muted)}
 <h2 id="next">Next levels</h2>
 <p class="sub" id="unlock"></p>
 <div class="locked" id="nx"></div>
+</div><div id="ex" style="display:none"></div>
 <footer>One hour a day. Boring consistency beats heroic weekends. Progress is saved in this browser.</footer>
 </main>
 <script>
@@ -285,6 +301,97 @@ var Q=[
 ["What is your unfair advantage?",["Ten years of shipped mobile plus AI skills","Knowing every framework","Free time"],0,"Few AI engineers can also ship great mobile products."]];
 
 return {W:W,L:L,Q:Q,NAMES:NAMES,NEXT:NEXT};})()));
+LV.push(Object.assign({"tab": "9 On-Device AI", "acc": "pink", "h1": "Python <span>Quest</span><br>Level 9", "lead": "Specialist track: run AI on the phone. Use ML Kit, Vision, Core ML and LiteRT, and keep private data on the device.", "cmd": "adb logcat | grep OCR", "typed": "Receipt text recognised on device", "th": "Android and iOS side by side", "ts": "Your home turf, now with AI.", "table": "<tr><th>Task</th><th>Android</th><th>iOS</th></tr><tr><td>Read text in photos</td><td>ML Kit text recognition</td><td>Vision</td></tr><tr><td>Barcodes</td><td>ML Kit barcode scanning</td><td>Vision</td></tr><tr><td>Custom model</td><td>LiteRT (TFLite)</td><td>Core ML</td></tr><tr><td>Built-in language model</td><td>AICore (supported phones)</td><td>On-device models (supported devices)</td></tr>"},(function(){
+var W={1:["Week 33: Why and how on-device","Privacy, speed and offline, with the tools you already know.","Week 33"],2:["Week 34: Models on the phone","Core ML, LiteRT and small language models.","Week 34"],3:["Week 35: Hybrid and measured","Mix local and cloud, then prove it works.","Week 35"],4:["Week 36: Capstone","Scan a receipt on the device.","Capstone"]};
+var NAMES=["Cloud Dependent","Edge Explorer","Model Shrinker","Hybrid Architect","On-Device Master"];
+var NEXT=[["Level 10: Fine-tuning basics","Teach a small model your task."],["Keep building","Ship an on-device feature to the app stores."]];
+var L=[
+{w:1,e:"📵",t:"Why run AI on the device?",x:"Privacy (data never leaves the phone), latency (no network round trip), offline use, and cost (no per-call bill). The trade: smaller models, device differences and battery use. Most real apps end up hybrid.",c:'Choose on-device when:\n  - data is sensitive (receipts, health, messages)\n  - it must work offline or answer instantly\n  - the task is narrow (OCR, labels, translation, classification)\n\nChoose cloud when:\n  - you need the strongest reasoning\n  - the task needs fresh or large knowledge (RAG)\n  - you must support old or low-end devices',j:"Your phone has a powerful chip. It is sad it only runs a flashlight and doom-scrolling.",q:"List five features of your own apps and mark each on-device, cloud or hybrid, with one reason."},
+{w:1,e:"🤖",t:"Android: ML Kit text recognition",x:"ML Kit gives you ready-made on-device models for text, barcodes, faces and more. This is the first step of a receipt scanner. Add the ML Kit text-recognition dependency from the current docs.",c:'val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)\nval image = InputImage.fromBitmap(bitmap, 0)\n\nrecognizer.process(image)\n    .addOnSuccessListener { result -> println(result.text) }\n    .addOnFailureListener { e -> println("OCR failed: $e") }',j:"OCR: teaching a phone to read, which it then uses to ignore your messages faster.",q:"Scan a printed receipt and log the raw text you get back."},
+{w:1,e:"🍎",t:"iOS: Vision text recognition",x:"Apple’s Vision framework does the same on iPhone, fully on the device. No model download, no network.",c:'import Vision\n\nfunc recognizeText(in image: CGImage) {\n    let request = VNRecognizeTextRequest { request, _ in\n        let lines = (request.results as? [VNRecognizedTextObservation])?\n            .compactMap { $0.topCandidates(1).first?.string } ?? []\n        print(lines.joined(separator: "\\n"))\n    }\n    request.recognitionLevel = .accurate\n    try? VNImageRequestHandler(cgImage: image).perform([request])\n}',j:"Same job, different framework. Your mobile instincts finally pay rent.",q:"Run the same receipt through Vision and compare accuracy with ML Kit."},
+{w:2,e:"📦",t:"Core ML, LiteRT and shrinking models",x:"Ship custom models as Core ML on iOS and LiteRT (formerly TensorFlow Lite) on Android. Quantization stores weights in fewer bits so models get smaller and faster, at a small accuracy cost. Always measure.",c:'import tensorflow as tf\n\nconverter = tf.lite.TFLiteConverter.from_saved_model("saved_model_dir")\nconverter.optimizations = [tf.lite.Optimize.DEFAULT]   # quantization\nopen("model.tflite", "wb").write(converter.convert())',j:"A 400 MB model in an app is how you get one-star reviews about storage.",q:"Convert or download one small model and record file size and speed before and after quantization."},
+{w:2,e:"🧠",t:"Small language models on the phone",x:"Some devices offer built-in language models through the OS (for example Apple’s on-device models on supported devices, and Gemini Nano through Android’s AICore on supported phones), and you can run open small models with runtimes like llama.cpp or MLC. Support changes quickly, so check the current docs for devices and APIs.",c:'Routing policy for a smart-reply feature\n\nif device supports local model and task is short:\n    run locally\nelif user opted in and network is available:\n    call your FastAPI backend\nelse:\n    show a simple non-AI fallback',j:"Support matrix: the real final boss of mobile development.",q:"Write the routing policy for your own app, including what happens on an unsupported phone."},
+{w:3,e:"🔒",t:"Hybrid design and privacy",x:"Do as much as possible locally, then send only the minimum to your backend: extracted text instead of the photo, with sensitive pieces masked first. Ask for consent and say what leaves the device.",c:'fun redact(text: String): String = text\n    .replace(Regex("[0-9]{12,16}"), "[CARD]")\n    .replace(Regex("[A-Za-z0-9._+-]+@[A-Za-z0-9-]+[.][A-Za-z.]+"), "[EMAIL]")\n\n// 1) OCR on device  2) redact on device\n// 3) send only the redacted text to your API',j:"The most private photo is the one that never leaves the phone.",q:"Add redaction before your backend call and test with a fake card number and email."},
+{w:3,e:"🔋",t:"Measuring on real devices",x:"Test on a low-end phone, not just your flagship. Track model size, startup time, latency, memory, battery drain and thermals. Give users a cancel button and a graceful fallback.",c:'Measure on 3 devices (low, mid, high):\n  - app size added by the model\n  - first-run and warm-run latency\n  - peak memory\n  - battery drop over 10 minutes of use\n  - accuracy on 50 real receipts',j:"It runs great on your phone. Your user’s phone is a different matter.",q:"Fill that table for your receipt scanner on at least two devices."},
+{w:4,e:"🏆",t:"Boss fight: the private receipt scanner",x:"Scan on the device, extract text, redact it, send only text to your FastAPI backend, let the LLM propose a category and amount, show Approve and Deny, then save through your service layer. Works offline up to the scan step.",c:null,j:"Mobile, backend and AI in one app. That is your whole career in a single feature.",q:"Ship it to a TestFlight or internal test track and write down what real users tripped on."}
+];
+var Q=[
+["Biggest reason to pick on-device AI?",["It’s always smarter","Privacy, latency and offline use","It’s free to build"],1,"Data stays local and no network is needed."],
+["What does quantization do?",["Adds more layers","Shrinks and speeds models with fewer bits","Encrypts the model"],1,"Smaller weights, small accuracy trade-off."],
+["What should you send to the backend from a receipt scan?",["The full photo","Minimal, redacted extracted text","Nothing, ever"],1,"Send the least data that does the job."],
+["Where should you test performance?",["Only on your flagship","On low, mid and high-end devices","Only in the simulator"],1,"Real devices expose battery, memory and speed issues."],
+["Most real apps end up…",["Cloud only","Hybrid","On-device only"],1,"Local for simple private tasks, cloud for heavy reasoning."]];
+
+return {W:W,L:L,Q:Q,NAMES:NAMES,NEXT:NEXT};})()));
+LV.push(Object.assign({"tab": "10 Fine-Tuning", "acc": "violet", "h1": "Python <span>Quest</span><br>Level 10", "lead": "Specialist track: decide when to fine-tune, prepare data, train a LoRA adapter and report honest results.", "cmd": "python train.py", "typed": "baseline 82.0%  tuned 91.5%", "th": "Prompt, RAG or fine-tune?", "ts": "Pick the cheapest lever that works.", "table": "<tr><th>Option</th><th>Best when</th><th>Effort</th></tr><tr><td>Prompting</td><td>Start here</td><td>lowest</td></tr><tr><td>RAG</td><td>Fresh or private facts</td><td>low</td></tr><tr><td>Fine-tuning</td><td>Format, tone, narrow task at scale</td><td>highest</td></tr>"},(function(){
+var W={1:["Week 37: Should you fine-tune?","Usually not first. Here is how to decide.","Week 37"],2:["Week 38: Data, baseline and LoRA","The unglamorous parts that decide success.","Week 38"],3:["Week 39: Training and checking","Run it, then be honest about the result.","Week 39"],4:["Week 40: Serve it and ship the report","Capstone.","Capstone"]};
+var NAMES=["Prompt Only","Data Janitor","LoRA Learner","Fine-Tune Tinkerer","Honest Evaluator"];
+var NEXT=[["Level 11: Advanced RAG","Make retrieval trustworthy and measurable."],["Keep teaching","Write up your experiments. It is the best résumé."]];
+var L=[
+{w:1,e:"🧭",t:"Prompt, RAG or fine-tune?",x:"Fine-tuning teaches style, format and narrow behaviour. It is bad at adding fresh facts (use RAG for that). Try cheaper levers first and keep fine-tuning for when they plateau.",c:'1. Better prompt + examples        (minutes, almost free)\n2. RAG for private or fresh facts  (days, low cost)\n3. Fine-tune a model                (weeks, needs data + evals)\n\nFine-tune when:\n  - you need a consistent format or tone at scale\n  - a small cheap model must match a big one on one task\n  - prompts are huge and you pay for them on every call',j:"Fine-tuning to add facts is like tattooing the exam answers on your arm. Next year’s exam is different.",q:"Write which of the three you would use for: company FAQ, expense categorisation at 1M requests a day, and a brand voice."},
+{w:1,e:"🧹",t:"Preparing training data",x:"Quality beats quantity. A few hundred clean, consistent, varied examples beat thousands of messy ones. Remove duplicates and personal data, and keep labels consistent.",c:'{"text": "Auto 80 Thane station", "label": "travel"}\n{"text": "Vada pav and chai 60", "label": "food"}\n{"text": "Monthly flat rent", "label": "rent"}\n\n# one JSON object per line, saved as expenses.jsonl\n# convert to chat format later if your trainer needs it',j:"Garbage in, confident garbage out.",q:"Create 200 labelled expense examples from your own data, with personal details removed."},
+{w:2,e:"📏",t:"Baseline first, and a held-out set",x:"Measure the best prompt-only version before you train anything. Split the data and never train on the validation set, or your score means nothing.",c:'import json, random\n\nrows = [json.loads(line) for line in open("expenses.jsonl")]\nrandom.seed(42)\nrandom.shuffle(rows)\ncut = int(len(rows) * 0.8)\ntrain, val = rows[:cut], rows[cut:]\n\ndef accuracy(predict, data):\n    return sum(predict(r["text"]) == r["label"] for r in data) / len(data)\n\nprint("prompt baseline:", accuracy(prompt_predict, val))',j:"If you skip the baseline, every result looks like a win.",q:"Build the split and record your best prompt baseline accuracy, cost and latency."},
+{w:2,e:"🪄",t:"LoRA: train a small adapter, not the whole model",x:"Instead of updating billions of weights, LoRA trains small add-on matrices. It needs far less memory and gives you a tiny adapter file. Libraries like Hugging Face PEFT make it a few lines. Library APIs move fast, so follow the current quickstart.",c:'from peft import LoraConfig\n\nconfig = LoraConfig(\n    r=8,                 # adapter rank: bigger = more capacity\n    lora_alpha=16,\n    lora_dropout=0.05,\n    target_modules=["q_proj", "v_proj"],\n    task_type="CAUSAL_LM",\n)',j:"LoRA: renovating the kitchen without rebuilding the house.",q:"Explain LoRA to a friend in three sentences without using the word “matrix”."},
+{w:3,e:"🏋️",t:"A training run",x:"Use a small open model and a free or cheap GPU (a notebook service works for learning). Start tiny, watch the validation loss, and stop when it stops improving.",c:'from trl import SFTTrainer, SFTConfig\n\ntrainer = SFTTrainer(\n    model=model,                 # a small open model you loaded\n    train_dataset=train_ds,\n    eval_dataset=val_ds,\n    peft_config=config,          # the LoRA config above\n    args=SFTConfig(output_dir="out", num_train_epochs=2,\n                   per_device_train_batch_size=2, learning_rate=2e-4),\n)\ntrainer.train()',j:"Training is 5% code and 95% staring at a loss curve.",q:"Run a tiny training job end to end and save the adapter."},
+{w:3,e:"🔍",t:"Evaluate honestly",x:"Compare against your baseline on the held-out set for accuracy, cost and latency. Inspect the mistakes by hand. If training accuracy soars while validation stalls, you are overfitting. Re-check that no validation example leaked into training.",c:'baseline = accuracy(prompt_predict, val)\ntuned    = accuracy(tuned_predict, val)\nprint(f"baseline {baseline:.1%}  tuned {tuned:.1%}")\n\n# also record: cost per 1,000 calls, p95 latency,\n# and read 20 wrong answers by hand',j:"A 99% score on training data is a student who memorised the answer sheet.",q:"Write a one-page results table: baseline vs tuned on accuracy, cost, latency and failure types."},
+{w:4,e:"🚚",t:"Serving, cost and when to stop",x:"Merge or load the adapter, quantize if needed and serve behind your FastAPI service. Some providers also offer hosted fine-tuning APIs, which can be simpler, so check current docs and pricing. Retrain only when your evals say quality has slipped.",c:'Decision at the end of the experiment\n  tuned beats baseline by a useful margin AND is cheaper/faster?  -> ship it\n  small gain?                       -> keep the better prompt, skip the maintenance\n  worse?                            -> your data or labels need work, not more epochs',j:"Sometimes the best fine-tuning result is learning you did not need to fine-tune.",q:"Write your ship, skip or iterate decision with the numbers behind it."},
+{w:4,e:"🏆",t:"Boss fight: a tuned expense categoriser",x:"Collect and clean data, build the split, measure the prompt baseline, train a LoRA adapter on a small open model, compare on accuracy, cost and latency, serve it behind your API as an option, and publish an honest write-up of what worked and what did not.",c:null,j:"Anyone can fine-tune. Writing down the honest result is the rare skill.",q:"Publish the write-up with your table and add the repo to your portfolio."}
+];
+var Q=[
+["Fine-tuning is best for…",["Adding fresh facts","Style, format and narrow tasks","Replacing evals"],1,"Use RAG for facts. Tune for behaviour."],
+["Why measure a baseline first?",["To look scientific","To know if tuning actually helped","APIs require it"],1,"Without it you cannot tell progress from noise."],
+["What does LoRA train?",["The whole model","Small adapter weights","Only the tokenizer"],1,"Tiny add-on weights, so much cheaper."],
+["Rising training score, flat validation score means…",["Overfitting","Success","A bug in Python"],0,"The model is memorising, not generalising."],
+["Cheapest lever to try first?",["Fine-tuning","Better prompt with examples","Bigger GPU"],1,"Prompts cost minutes and almost nothing."]];
+
+return {W:W,L:L,Q:Q,NAMES:NAMES,NEXT:NEXT};})()));
+LV.push(Object.assign({"tab": "11 Advanced RAG", "acc": "mint", "h1": "Python <span>Quest</span><br>Level 11", "lead": "Chapter 11: make RAG trustworthy. Better chunking, hybrid search, reranking, tenant isolation and retrieval metrics.", "cmd": "python eval_retrieval.py", "typed": "recall@5: 0.62 -> 0.88", "th": "Which fix for which failure?", "ts": "Match the symptom to the cure.", "table": "<tr><th>Problem</th><th>Fix</th><th>Cost</th></tr><tr><td>Answer cut in half</td><td>Better chunking</td><td>low</td></tr><tr><td>Misses exact terms</td><td>Hybrid search</td><td>medium</td></tr><tr><td>Wrong top results</td><td>Reranking</td><td>extra latency</td></tr><tr><td>Wrong user\u2019s data</td><td>Metadata filters</td><td>low</td></tr><tr><td>Follow-up questions</td><td>Query rewriting</td><td>one LLM call</td></tr>"},(function(){
+var W={1:["Week 41: Why naive RAG fails","Fix chunking and add keyword search.","Week 41"],2:["Week 42: Ranking and security","Rerank results and keep tenants apart.","Week 42"],3:["Week 43: Prove it and keep it fresh","Retrieval metrics, honest answers, ingestion.","Week 43"],4:["Week 44: Capstone","A document assistant you would trust.","Capstone"]};
+var NAMES=["Naive Retriever","Chunk Chopper","Hybrid Hunter","Rerank Ranger","Retrieval Architect"];
+var NEXT=[["Level 12: LLMOps","Operate AI in production with confidence."],["Keep teaching","Write up your retrieval experiments."]];
+var L=[
+{w:1,e:"💥",t:"Why basic RAG disappoints",x:"Most bad answers are retrieval bugs, not model bugs. The right passage was never fetched, was cut in half by bad chunking, was drowned by similar text, or was stale. Debug the retrieval step before touching the prompt.",c:'When the answer is wrong, check in this order:\n  1. Was the right chunk in the database at all?\n  2. Did search return it in the top 20?\n  3. Was it in the top 5 sent to the model?\n  4. Did the model use it correctly?\n\nFix the earliest failing step first.',j:"If the model never saw the page, blaming the model is like blaming the student for the missing textbook.",q:"Take five wrong answers from your Level 5 app and find which of the four steps failed for each."},
+{w:1,e:"✂️",t:"Smarter chunking",x:"Chunks should hold one idea. Split on headings and paragraphs first, then by size, and overlap neighbours slightly so sentences are not cut off. Store the source, page and heading with every chunk.",c:'def chunk(text: str, size: int = 300, overlap: int = 50) -> list[str]:\n    words = text.split()\n    step = size - overlap\n    return [" ".join(words[i:i + size])\n            for i in range(0, max(len(words) - overlap, 1), step)]\n\n# store with each chunk: source, page, heading, chunk_index',j:"Chunking is like cutting a pizza. Too big and nobody finishes it, too small and it is just cheese.",q:"Try chunk sizes 150, 300 and 600 on the same documents and compare retrieval results."},
+{w:1,e:"🔤",t:"Hybrid search: keywords plus vectors",x:"Embeddings capture meaning but can miss exact things like invoice numbers, names and error codes. Postgres full-text search catches those. Run both and merge the rankings with reciprocal rank fusion.",c:'CREATE INDEX idx_chunks_fts ON chunks USING GIN (to_tsvector(\'english\', content));\n\nSELECT id, content\nFROM chunks\nWHERE to_tsvector(\'english\', content) @@ plainto_tsquery(\'english\', %s)\nORDER BY ts_rank(to_tsvector(\'english\', content), plainto_tsquery(\'english\', %s)) DESC\nLIMIT 20;\n\n# merge two ranked lists of ids\ndef rrf(rankings: list[list[int]], k: int = 60) -> list[int]:\n    scores: dict[int, float] = {}\n    for ranking in rankings:\n        for rank, doc_id in enumerate(ranking, start=1):\n            scores[doc_id] = scores.get(doc_id, 0) + 1 / (k + rank)\n    return sorted(scores, key=scores.get, reverse=True)',j:"Vector search is a poet and keyword search is an accountant. You want both at the meeting.",q:"Search for an exact invoice number with vectors only, then with hybrid, and note the difference."},
+{w:2,e:"🏅",t:"Reranking",x:"Fetch 20 to 50 candidates cheaply, then let a slower cross-encoder model score each question and chunk pair together and keep the best 4 or 5. It usually lifts quality noticeably at some latency cost.",c:'from sentence_transformers import CrossEncoder\n\nreranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")\n\ndef rerank(query: str, candidates: list[str], keep: int = 5) -> list[str]:\n    scores = reranker.predict([(query, c) for c in candidates])\n    ranked = sorted(zip(scores, candidates), key=lambda p: p[0], reverse=True)\n    return [c for _, c in ranked[:keep]]',j:"First pass is the shortlist. Reranking is the interview.",q:"Measure answer quality and latency with and without reranking on 20 questions."},
+{w:2,e:"🏢",t:"Metadata filters and tenant isolation",x:"Filter by user, team, document type or date in SQL before ranking. Never rely on the prompt to hide other people’s data. The database must refuse to return it.",c:'SELECT id, content\nFROM chunks\nWHERE user_id = %s            -- always set from the logged-in user, never from the request body\n  AND doc_type = ANY(%s)\nORDER BY embedding <=> %s::vector\nLIMIT 20;',j:"“Please don’t show Priya’s payslip” is not a security control.",q:"Write a test proving user A can never retrieve user B’s chunks, even with a clever question."},
+{w:2,e:"🔁",t:"Rewriting follow-up questions",x:"“And what about last month?” means nothing to a search index. Use one cheap LLM call to turn a follow-up into a standalone question before retrieving.",c:'def standalone(history: list[dict], question: str) -> str:\n    prompt = ("Rewrite the last question so it makes sense without the chat. "\n              "Reply with the question only.\\n\\n"\n              f"Chat: {history[-4:]}\\nLast question: {question}")\n    msg = client.messages.create(model="claude-haiku-5-5", max_tokens=100,\n                                 messages=[{"role": "user", "content": prompt}])\n    return msg.content[0].text.strip()',j:"Search engines have the memory of a goldfish. Give them the full question.",q:"Add rewriting to your chat endpoint and compare retrieval before and after on follow-ups."},
+{w:3,e:"📐",t:"Measuring retrieval",x:"Build a small set of questions with the chunk ids that answer them. Recall at k asks: did the right chunk appear in the top k? Track it every time you change chunking, models or search.",c:'def recall_at_k(results: list[int], relevant: list[int], k: int = 5) -> float:\n    return len(set(results[:k]) & set(relevant)) / len(relevant)\n\ncases = [\n    {"q": "When is rent due?", "relevant": [12]},\n    {"q": "Train pass cost?",  "relevant": [31, 32]},\n]\nscores = [recall_at_k(search(c["q"]), c["relevant"]) for c in cases]\nprint(sum(scores) / len(scores))',j:"If you don’t measure retrieval, every change feels like an improvement.",q:"Create 30 questions with known answer chunks and record your baseline recall at 5."},
+{w:3,e:"🤷",t:"Citations and “I don’t know”",x:"Always show sources. If the best match is weak, say you could not find it instead of guessing. Tune the threshold on your eval set.",c:'MIN_SCORE = 0.35   # tune this on your eval set\n\ndef answer_or_decline(question: str) -> str:\n    hits = search_chunks(question, k=5)\n    if not hits or hits[0].score < MIN_SCORE:\n        return "I could not find that in your documents."\n    return generate_with_citations(question, hits)',j:"“I don’t know” is the most underrated feature in AI.",q:"Add the decline path and test it with ten questions your documents cannot answer."},
+{w:3,e:"♻️",t:"Keeping the index fresh",x:"Hash each document. Re-process only what changed, delete chunks for removed files, and store a version so you can roll back. Run ingestion as a background job (Level 8).",c:'import hashlib\n\ndef file_hash(data: bytes) -> str:\n    return hashlib.sha256(data).hexdigest()\n\ndef ingest(doc_id: int, data: bytes) -> None:\n    h = file_hash(data)\n    if stored_hash(doc_id) == h:\n        return                       # unchanged, skip the work\n    delete_chunks(doc_id)\n    for i, piece in enumerate(chunk(extract_text(data))):\n        save_chunk(doc_id, i, piece, embed(piece))\n    save_hash(doc_id, h)',j:"Stale knowledge is confident wrongness with a timestamp.",q:"Re-upload a changed PDF and confirm only its chunks are replaced."},
+{w:4,e:"🏆",t:"Boss fight: a document assistant you would trust",x:"Structure-aware chunking, hybrid search with rank fusion, reranking, per-user filtering with a leak test, query rewriting, citations with a decline threshold, an incremental ingestion job, and a retrieval eval report showing recall before and after each improvement.",c:null,j:"Anyone can demo RAG. Showing the recall chart is what gets you hired.",q:"Publish the before-and-after table in your README and write a short post on the biggest win."}
+];
+var Q=[
+["Where should you debug a wrong RAG answer first?",["The prompt","Whether the right chunk was retrieved","The model size"],1,"Most failures are retrieval failures."],
+["Why add keyword search to vector search?",["It’s faster","Exact terms like IDs and names","It’s required by Postgres"],1,"Embeddings can miss exact strings."],
+["What does reranking do?",["Re-embeds everything","Rescores a shortlist with a stronger model","Deletes duplicates"],1,"Cheap retrieval first, careful scoring second."],
+["How do you keep tenants’ data apart?",["Tell the model not to share","Filter in the database query","Trust the user"],1,"Security belongs in SQL, not in the prompt."],
+["What does recall at 5 measure?",["Answer length","Whether the right chunk is in the top 5","Model speed"],1,"It checks retrieval quality directly."]];
+
+return {W:W,L:L,Q:Q,NAMES:NAMES,NEXT:NEXT};})()));
+LV.push(Object.assign({"tab": "12 LLMOps", "acc": "pink", "h1": "Python <span>Quest</span><br>Level 12", "lead": "Chapter 12: operate AI in production. Versioned prompts, traces, budgets, eval gates, A/B tests, safe rollouts and incident playbooks.", "cmd": "python evals/run.py --min-score 0.85", "typed": "score 0.91  gate passed", "th": "The five signals", "ts": "What a healthy AI product watches.", "table": "<tr><th>Signal</th><th>Question</th><th>Where</th></tr><tr><td>Traces</td><td>What happened on this request?</td><td>llm_calls</td></tr><tr><td>Cost</td><td>Are we on budget?</td><td>daily sum</td></tr><tr><td>Quality</td><td>Is it still good?</td><td>evals</td></tr><tr><td>Feedback</td><td>Do users like it?</td><td>thumbs</td></tr><tr><td>Rollout</td><td>Is the change safe?</td><td>flags</td></tr>"},(function(){
+var W={1:["Week 45: See everything","Versioned prompts, traces and budgets.","Week 45"],2:["Week 46: Gate and experiment","Evals in CI and A/B tests.","Week 46"],3:["Week 47: Roll out and listen","Flags, canaries and user feedback.","Week 47"],4:["Week 48: When things break","Incidents and the capstone dashboard.","Capstone"]};
+var NAMES=["Blind Pilot","Trace Tracker","Budget Keeper","Rollout Captain","LLMOps Lead"];
+var NEXT=[["Keep building","Pick a niche and ship one project a month."],["Keep teaching","Write up what you learned in production."]];
+var L=[
+{w:1,e:"📝",t:"Prompts are code",x:"Keep prompts in files, version them, review changes in pull requests and record which version produced each answer. When quality drops you can see exactly what changed.",c:'from pathlib import Path\n\ndef load_prompt(name: str, version: str) -> str:\n    return Path(f"prompts/{name}.{version}.txt").read_text()\n\nPROMPT_VERSION = "v3"\nSYSTEM = load_prompt("expense_assistant", PROMPT_VERSION)\n\n# prompts/expense_assistant.v3.txt lives in Git, reviewed like any code change',j:"A prompt edited directly in production is a Friday-night deployment with extra steps.",q:"Move every prompt in your app into versioned files and log the version with each call."},
+{w:1,e:"🔭",t:"Trace every LLM call",x:"Store trace id, prompt version, model, tokens, latency, cost and success for every call. Redact personal data before storing prompts or answers, and set a retention period.",c:'CREATE TABLE llm_calls (\n    id             SERIAL PRIMARY KEY,\n    trace_id       UUID NOT NULL,\n    prompt_version TEXT NOT NULL,\n    model          TEXT NOT NULL,\n    input_tokens   INT,\n    output_tokens  INT,\n    latency_ms     INT,\n    cost_usd       NUMERIC(10, 6),\n    ok             BOOLEAN NOT NULL,\n    rating         SMALLINT,\n    created_at     TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n\n# Python wrapper\ndef traced_call(prompt_version, **kwargs):\n    start, trace_id = time.perf_counter(), str(uuid.uuid4())\n    try:\n        msg = client.messages.create(**kwargs)\n        save_call(trace_id, prompt_version, kwargs["model"], msg.usage, elapsed_ms(start), True)\n        return msg\n    except Exception:\n        save_call(trace_id, prompt_version, kwargs["model"], None, elapsed_ms(start), False)\n        raise',j:"Without traces, debugging an AI bug is archaeology with a headache.",q:"Wrap every LLM call with traced_call and find your slowest and most expensive requests."},
+{w:1,e:"💰",t:"Budgets and circuit breakers",x:"Set a daily spend limit and make the app degrade gracefully when it is reached: cheaper model, cached answers, or a polite pause. Alert at 50% and 80% so nobody is surprised by the invoice.",c:'from sqlalchemy import text\n\nDAILY_BUDGET = 5.00   # dollars, example value\n\ndef within_budget(session) -> bool:\n    spent = session.scalar(text(\n        "SELECT COALESCE(SUM(cost_usd), 0) FROM llm_calls WHERE created_at >= CURRENT_DATE"))\n    return spent < DAILY_BUDGET',j:"A loop plus an API key plus no budget equals a very educational invoice.",q:"Add a budget check before each call and test what the user sees when it trips."},
+{w:2,e:"🚦",t:"Evals as a CI gate",x:"Run your eval set on every pull request and fail the build if the score drops. That is how you change prompts, models and retrieval without fear. Keep API keys in repository secrets and keep the eval set small enough to run cheaply.",c:'evals:\n  runs-on: ubuntu-latest\n  steps:\n    - uses: actions/checkout@v4\n    - uses: actions/setup-python@v5\n      with:\n        python-version: "3.12"\n    - run: pip install -r requirements.txt\n    - run: python evals/run.py --min-score 0.85\n      env:\n        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}',j:"A prompt change without an eval is a vibes-based deployment.",q:"Add the eval job, then open a pull request that makes the prompt worse and watch it fail."},
+{w:2,e:"🧪",t:"A/B testing prompts and models",x:"Assign each user to a variant by hashing their id so they always see the same one, log the variant on every call, and compare a metric you chose in advance (thumbs-up rate, task success, cost). Collect enough data before you decide.",c:'import hashlib\n\ndef variant_for(user_id: int, experiment: str, share_b: float = 0.5) -> str:\n    digest = hashlib.sha256(f"{experiment}:{user_id}".encode()).hexdigest()\n    bucket = int(digest, 16) % 100\n    return "B" if bucket < share_b * 100 else "A"',j:"Declaring a winner after ten users is astrology with graphs.",q:"Run an A/B test between two prompt versions and write down the metric before you look at results."},
+{w:3,e:"🐤",t:"Safe rollouts: flags, canaries and shadow mode",x:"Release new prompts or models to 5% of users first, watch errors, cost and feedback, then widen. Shadow mode runs the new version silently in parallel and only logs the result. Always keep a one-step rollback.",c:'import hashlib\n\ndef in_rollout(user_id: int, feature: str, percent: int) -> bool:\n    h = int(hashlib.sha256(f"{feature}:{user_id}".encode()).hexdigest(), 16) % 100\n    return h < percent\n\nversion = "v4" if in_rollout(user.id, "prompt-v4", ROLLOUT_PERCENT) else "v3"\n\n# ROLLOUT_PERCENT comes from config, so rollback = set it to 0',j:"Canary releases: because the mine should find out first, not the miners.",q:"Roll a new prompt out to 10%, compare metrics, then 50%, then 100%, writing down what you checked."},
+{w:3,e:"👍",t:"Feedback becomes your eval set",x:"Add thumbs up and down with an optional reason. Every thumbs-down is a candidate eval case: review it, fix the cause, add it to your test set so it never comes back.",c:'class Feedback(BaseModel):\n    trace_id: str\n    rating: int = Field(ge=-1, le=1)\n    reason: str = Field(default="", max_length=300)\n\n@app.post("/feedback", status_code=204)\ndef feedback(data: Feedback, session=Depends(get_session), user=Depends(current_user)):\n    save_feedback(session, data.trace_id, user, data.rating, data.reason)',j:"Users are free QA engineers who also happen to pay you.",q:"Add the feedback buttons to your mobile screen and turn ten thumbs-downs into new eval cases."},
+{w:4,e:"🚨",t:"Limits, outages and the incident playbook",x:"Providers rate-limit and sometimes go down. Use timeouts, bounded retries and a fallback model, tell users plainly when AI is unavailable, and keep a one-page runbook so 3 a.m. you does not have to think.",c:'import anthropic\n\nclient = anthropic.Anthropic(max_retries=3, timeout=30.0)\n\nRunbook (keep in the repo)\n  1. Check the status page and your error-rate dashboard\n  2. Switch to the fallback model via config\n  3. If still failing, show the non-AI fallback in the app\n  4. Roll back the last prompt or model change\n  5. Write a short post-mortem: what happened, why, what changes',j:"The best incident is the one your runbook handled while you were asleep.",q:"Simulate a provider outage in a test and confirm users see a helpful fallback."},
+{w:4,e:"🏆",t:"Boss fight: your LLMOps dashboard",x:"Versioned prompts, a traces table, a daily cost and latency dashboard, a budget circuit breaker, evals gating CI, one A/B test with a written conclusion, a feature-flagged rollout, thumbs feedback feeding the eval set, and a one-page runbook. Document it all in the README.",c:null,j:"Most people ship AI features. You operate them. That is the job.",q:"Screenshot the dashboard, publish the runbook and write up one real regression you caught before users did."}
+];
+var Q=[
+["Why version prompts in Git?",["It looks neat","You can see exactly what changed when quality drops","The API requires it"],1,"Prompts are code and deserve review and history."],
+["What should every LLM call log?",["Only the answer","Trace id, prompt version, model, tokens, latency, cost, success","Nothing, for privacy"],1,"Redact personal data, but keep the operational facts."],
+["What does an eval gate in CI do?",["Speeds up builds","Blocks changes that lower quality","Deploys automatically"],1,"A score drop fails the pull request."],
+["Why hash user ids for A/B tests?",["Security","Each user consistently sees the same variant","Speed"],1,"A stable bucket per user keeps results clean."],
+["Safest way to release a new prompt?",["Everyone at once","Small percentage first, with rollback ready","On Friday night"],1,"Canary, watch the metrics, then widen."]];
+
+return {W:W,L:L,Q:Q,NAMES:NAMES,NEXT:NEXT};})()));
 
 var st={};try{st=JSON.parse(localStorage.getItem("pqall")||"{}")}catch(e){}
 function save(){try{localStorage.setItem("pqall",JSON.stringify(st))}catch(e){}}
@@ -293,8 +400,78 @@ var $=function(i){return document.getElementById(i)},timer=null;
 var tabs=$("tabs");
 LV.forEach(function(v,i){var b=el("button","","Level "+v.tab);b.type="button";b.onclick=function(){render(i);window.scrollTo(0,0)};tabs.appendChild(b)});
 function total(){var n=0,t=0;LV.forEach(function(v,l){v.L.forEach(function(_,i){t++;if(st["d"+l+"_"+i])n++})});return [n,t]}
+
+var tm=null;
+function vis(id,on){$(id).style.display=on?"":"none"}
+[["Planner ⏱","planner"],["Certificate 🎓","cert"]].forEach(function(x){var b=el("button","",x[0]);b.type="button";b.onclick=function(){special(x[1])};tabs.appendChild(b)});
+function dkey(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function nextQuest(){for(var l=0;l<LV.length;l++)for(var i=0;i<LV[l].L.length;i++)if(!st["d"+l+"_"+i])return {l:l,i:i};return null}
+function streak(){var days=st.days||{},d=new Date(),n=0;if(!days[dkey(d)])d.setDate(d.getDate()-1);while(days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function card(h){var c=el("div","card");if(h)c.appendChild(el("h3","",h));$("ex").appendChild(c);return c}
+function special(kind){
+  clearInterval(tm);clearTimeout(timer);
+  vis("hero",0);vis("lv",0);vis("sn",0);vis("ex",1);
+  Array.prototype.forEach.call(tabs.children,function(b,i){b.setAttribute("aria-pressed",i===LV.length+(kind==="cert"?1:0)?"true":"false")});
+  document.documentElement.style.setProperty("--acc","var(--yellow)");
+  if(kind==="cert")certView();else plannerView();
+  window.scrollTo(0,0);
+}
+function plannerView(){
+  var ex=$("ex");ex.textContent="";
+  ex.appendChild(el("h2","","Daily 1-hour planner"));
+  ex.appendChild(el("p","sub","Consistency beats heroic weekends. Sixty minutes, every day."));
+  var nq=nextQuest(),c=card("Today’s mission");
+  if(nq){c.appendChild(el("p","","Level "+(nq.l+1)+": "+LV[nq.l].L[nq.i].t));c.appendChild(el("p","","Quest: "+LV[nq.l].L[nq.i].q));
+    var go0=el("button","btn","Open this level");go0.type="button";go0.onclick=function(){render(nq.l);window.scrollTo(0,0)};c.appendChild(go0)}
+  else c.appendChild(el("p","","Every quest is done. Pick a project and ship it."));
+  var B=[["Learn a concept",15],["Write code and practise",30],["Build a project or revise",15]],bi=0,left=B[0][1]*60,run=false;
+  var t=card("Focus timer"),lab=el("p"),big=el("div","big"),row=el("div","row"),go=el("button","btn","Start"),rs2=el("button","btn alt","Reset");
+  go.type=rs2.type="button";
+  function paint(){lab.textContent=bi>=B.length?"Session complete. Great work, now tick the streak below.":"Block "+(bi+1)+" of 3: "+B[bi][0];var m=Math.floor(left/60),sc=left%60;big.textContent=("0"+m).slice(-2)+":"+("0"+sc).slice(-2)}
+  function tick(){left--;if(left<=0){bi++;if(bi>=B.length){run=false;clearInterval(tm);go.textContent="Start";left=0}else left=B[bi][1]*60}paint()}
+  go.onclick=function(){if(bi>=B.length)return;run=!run;go.textContent=run?"Pause":"Resume";clearInterval(tm);if(run)tm=setInterval(tick,1000)};
+  rs2.onclick=function(){clearInterval(tm);bi=0;left=B[0][1]*60;run=false;go.textContent="Start";paint()};
+  row.appendChild(go);row.appendChild(rs2);t.appendChild(lab);t.appendChild(big);t.appendChild(row);paint();
+  var s=card("Study streak"),info=el("p"),heat=el("div","heat"),mark=el("button","btn");mark.type="button";
+  function paintS(){var days=st.days||{},k=dkey(new Date());info.textContent="Current streak: "+streak()+" days. Total study days: "+Object.keys(days).length+". Last 12 weeks below.";
+    mark.textContent=days[k]?"Studied today ✓ (tap to undo)":"I studied today";heat.textContent="";
+    var d=new Date();d.setDate(d.getDate()-83);for(var i=0;i<84;i++){var cell=el("div","cell"+(days[dkey(d)]?" on":""));cell.title=dkey(d);heat.appendChild(cell);d.setDate(d.getDate()+1)}}
+  mark.onclick=function(){st.days=st.days||{};var k=dkey(new Date());if(st.days[k])delete st.days[k];else st.days[k]=1;save();paintS()};
+  s.appendChild(info);s.appendChild(heat);s.appendChild(mark);paintS();
+  var w=card("Your week");
+  var tw=el("div","tw");var tb=el("table");
+  tb.innerHTML="<tr><th>Day</th><th>Focus</th><th>Hour</th></tr><tr><td>Mon to Thu</td><td>Learn and practise</td><td>15 + 30 + 15</td></tr><tr><td>Fri</td><td>Coding exercises</td><td>60 min</td></tr><tr><td>Sat</td><td>Build your project</td><td>60 min</td></tr><tr><td>Sun</td><td>Revise and self-test</td><td>60 min</td></tr>";
+  tw.appendChild(tb);w.appendChild(tw);
+  var h=card("Habit rules");
+  ["Same time every day, attached to something you already do (like morning chai).","Phone on silent in another room for the hour.","Never miss twice. A missed day is fine, two is a new habit.","End each session by writing tomorrow’s first line of code."].forEach(function(x){h.appendChild(el("p","","• "+x))});
+}
+function certView(){
+  var ex=$("ex");ex.textContent="";var T=total(),all=T[0]===T[1],prev=false;
+  ex.appendChild(el("h2","noprint","Certificate"));
+  ex.appendChild(el("p","sub noprint","Finish every quest in every level to unlock it. Add your name first."));
+  var c=card("Your progress");c.classList.add("noprint");
+  LV.forEach(function(v,l){var n=v.L.filter(function(_,i){return st["d"+l+"_"+i]}).length,r=el("div","prow"),b=el("div","bar"),f=el("div");
+    f.style.cssText="height:100%;background:var(--mint);width:"+(n/v.L.length*100)+"%";b.appendChild(f);r.appendChild(el("span","","Level "+v.tab));r.appendChild(b);r.appendChild(el("span","",n+" / "+v.L.length));c.appendChild(r)});
+  var nc=card("Name on certificate");nc.classList.add("noprint");
+  var inp=el("input","nmi");inp.type="text";inp.placeholder="Your name";inp.value=st.name||"";inp.setAttribute("aria-label","Your name");
+  nc.appendChild(inp);
+  var box=el("div");ex.appendChild(box);
+  var row=el("div","row noprint"),pb=el("button","btn alt","Preview"),pr=el("button","btn","Print or save as PDF");pb.type=pr.type="button";
+  if(!all)row.appendChild(pb);row.appendChild(pr);ex.appendChild(row);
+  function paintC(){box.textContent="";
+    if(!all&&!prev){var lk=el("div","card noprint");lk.appendChild(el("h3","","Locked 🔒"));lk.appendChild(el("p","","You have finished "+T[0]+" of "+T[1]+" quests ("+Math.round(T[0]/T[1]*100)+"%). Keep going."));box.appendChild(lk);return}
+    var ce=el("div","cert");if(!all)ce.appendChild(el("div","stamp","PREVIEW"));
+    ce.appendChild(el("p","","🐍 Python Quest"));ce.appendChild(el("h2","","Certificate of Completion"));ce.appendChild(el("p","","This certifies that"));
+    ce.appendChild(el("div","who",st.name||"Your Name"));
+    ce.appendChild(el("p","","has completed "+LV.length+" levels and "+T[1]+" quests, from Python basics to production AI engineering, on "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+"."));
+    ce.appendChild(el("p","","Senior Mobile Developer → Applied AI Engineer"));box.appendChild(ce)}
+  inp.oninput=function(){st.name=inp.value;save();paintC()};
+  pb.onclick=function(){prev=!prev;pb.textContent=prev?"Hide preview":"Preview";paintC()};
+  pr.onclick=function(){window.print()};
+  paintC();
+}
 function render(l){
-  var V=LV[l];st.cur=l;save();
+  var V=LV[l];st.cur=l;save();clearInterval(tm);vis("hero",1);vis("lv",1);vis("sn",1);vis("ex",0);
   document.documentElement.style.setProperty("--acc","var(--"+V.acc+")");
   Array.prototype.forEach.call(tabs.children,function(b,i){b.setAttribute("aria-pressed",i===l?"true":"false")});
   $("h1").innerHTML=V.h1;$("lead").textContent=V.lead;$("cmd").textContent=V.cmd;
