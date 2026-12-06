@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Engineering Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--card:#fff;--ink:#1b1b3a;--muted:#555577;--violet:#6c4cf1;--yellow:#ffd23f;--pink:#ff5d8f;--mint:#2ec4b6;--code:#1b1b3a;--codeink:#f4f1ff;--shadow:#1b1b3a;--sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#14142b;--card:#1f1f3f;--ink:#f2f0ff;--muted:#b4b2d6;--code:#0d0d20;--shadow:#6c4cf1}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans)}
+main{max-width:880px;margin:0 auto;padding:44px 18px 80px}
+.eyebrow{display:inline-block;font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--mint);color:#1b1b3a;padding:4px 10px;border:2px solid var(--ink);border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(2.3rem,7.5vw,4rem);line-height:1.02;font-weight:800;margin:0 0 14px;letter-spacing:-.03em}
+h1 span{display:inline-block;background:var(--yellow);color:#1b1b3a;padding:0 .18em;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--shadow);transform:rotate(-1.5deg)}
+.lead{max-width:40em;color:var(--muted);font-size:1.1rem;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--shadow);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card.featured{border-color:var(--ink);background:color-mix(in srgb,var(--yellow) 16%,var(--card))}
+.tag{align-self:flex-start;font:700 .75rem var(--mono);padding:3px 9px;border-radius:99px;border:2px solid var(--ink);background:var(--mint);color:#1b1b3a}
+.tag.soon{background:var(--bg);color:var(--muted)}
+.card h2{margin:0;font-size:1.3rem;font-weight:800;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 .95rem var(--sans);background:var(--violet);color:#fff;padding:8px 14px;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--shadow)}
+.btn:hover,.btn:focus-visible{background:var(--pink);color:#1b1b3a;outline:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">Applied AI Engineer Journey</span>
+  <h1>AI Engineering <span>Roadmap</span></h1>
+  <p class="lead">A structured, hands-on learning journey covering Python, SQL, database design, FastAPI, LLM fundamentals, prompt engineering, embeddings, RAG, vector databases, AI agents, and practical projects.</p>
+
+  <section class="grid" aria-label="Roadmap modules">
+    <article class="card featured">
+      <span class="tag">Module 01 · Available</span>
+      <h2>Python Quest: The Complete Journey (Levels 1–8)</h2>
+      <p>Interactive lessons, code snippets, quests, XP tracking, and boss quizzes from Python basics to levels 1–8.</p>
+      <a class="btn" href="./python-quest-complete.html">Start Python Quest →</a>
+    </article>
+
+    <article class="card">
+      <span class="tag soon">Module 02 · Planned</span>
+      <h2>SQL &amp; Database Design</h2>
+      <p>Relational modelling, indexing, queries, and storing structured application &amp; AI metadata cleanly.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag soon">Module 03 · Planned</span>
+      <h2>FastAPI &amp; Backend APIs</h2>
+      <p>Typed Python APIs, validation with Pydantic, async endpoints, and serving AI features in production.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag soon">Module 04 · Planned</span>
+      <h2>LLM Fundamentals &amp; Prompt Engineering</h2>
+      <p>Tokens, context windows, structured outputs, system prompts, and evaluation habits.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag soon">Module 05 · Planned</span>
+      <h2>Embeddings, RAG &amp; Vector Databases</h2>
+      <p>Chunking strategies, semantic &amp; hybrid retrieval, pgvector, and grounded answers with citations.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag soon">Module 06 · Planned</span>
+      <h2>AI Agents &amp; Capstone Projects</h2>
+      <p>Tool calling, multi-step workflows, safety checks, observability, and end-to-end applied projects.</p>
+    </article>
+  </section>
+</main>
+</body>
+</html>
